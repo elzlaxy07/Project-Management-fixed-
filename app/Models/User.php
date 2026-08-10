@@ -50,12 +50,4 @@ class User extends Authenticatable
     public function stockMovements(){
         return $this->hasMany(StockMovement::class);
     }
-
-    public function projects(){
-        return $this->hasMany(Project::class);
-    }
-
-    public function tasks(){
-        return $this->hasMany(Task::class, 'assigned_to');
-    }
 }
