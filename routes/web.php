@@ -10,6 +10,7 @@ use App\Http\Controllers\StockInController;
 use App\Http\Controllers\StockOutController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\BarcodeController;
+use App\Http\Controllers\TaskController;
 
 
 Route::get('/', function () {
@@ -33,6 +34,7 @@ Route::middleware('auth')->group(function () {
 Route::resource('products', ProductController::class)->middleware('role:Admin');
 Route::resource('suppliers', SupplierController::class)->middleware('role:Admin');
 Route::resource('categories', CategoryController::class)->middleware('role:Admin');
+Route::resource('tasks', TaskController::class)->middleware('role:Admin');
 
     // Rute untuk Manajemen Stok
     Route::middleware(['permission:manage stock'])->group(function () {
